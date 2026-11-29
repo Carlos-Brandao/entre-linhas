@@ -31,7 +31,7 @@ p{margin:0 0 12px}
 .marca-simbolo{color:var(--cyan);font:700 1.5rem/1 var(--font-mono);letter-spacing:-.16em;padding-right:4px}
 .marca strong{font:700 1.05rem var(--font-display)}
 .pular{display:inline-flex;align-items:center;min-height:48px;font:500 .85rem var(--font-mono);color:var(--gray);text-decoration:none}
-.pular:hover{color:var(--paper)}
+@media (hover:hover) and (pointer:fine){.pular:hover{color:var(--paper)}}
 
 /* ---------- Trilha e palco ---------- */
 .trilha{position:relative;height:2800vh;height:calc(2700vh + 100dvh)}
@@ -75,9 +75,9 @@ p{margin:0 0 12px}
 
 /* Botões */
 .btn{min-height:48px;padding:10px 18px;border:1px solid var(--graphite);border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:.95rem;text-decoration:none;line-height:1.3;color:var(--paper);background:var(--ink-900)}
-.btn:hover:not(:disabled){border-color:var(--gray)}
+@media (hover:hover) and (pointer:fine){.btn:hover:not(:disabled){border-color:var(--gray)}}
 .btn.primario{color:var(--ink-950);background:var(--cyan);border-color:var(--cyan)}
-.btn.primario:hover:not(:disabled){filter:brightness(1.08)}
+@media (hover:hover) and (pointer:fine){.btn.primario:hover:not(:disabled){filter:brightness(1.08)}}
 .botoes{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .link-seta{display:inline-flex;align-items:center;min-height:48px;font-weight:500;font-size:.95rem}
 
@@ -109,7 +109,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 /* Estação 6: ranking */
 .ranking{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .pagina{min-height:56px;padding:4px 2px;border:1px solid var(--graphite);border-radius:12px;background:rgba(18,20,22,.9);color:var(--paper);display:grid;place-items:center;gap:0;line-height:1.15;font-family:var(--font-mono)}
-.pagina:hover{border-color:var(--gray)}
+@media (hover:hover) and (pointer:fine){.pagina:hover{border-color:var(--gray)}}
 .pagina .pos{font-size:.68rem;color:var(--gray)}
 .pagina .nome{font-weight:600;font-size:.95rem}
 .pagina .pct{font-size:.78rem;color:var(--cyan)}
@@ -119,7 +119,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .texto .btn.primario{margin-top:8px}
 .saidas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .saida{min-height:48px;padding:8px 12px;border:1px solid var(--graphite);border-radius:12px;background:rgba(18,20,22,.9);color:var(--paper);text-decoration:none;font-size:.88rem;font-weight:500;display:flex;flex-direction:column;justify-content:center;line-height:1.3}
-a.saida:hover{border-color:var(--cyan)}
+@media (hover:hover) and (pointer:fine){a.saida:hover{border-color:var(--cyan)}}
 .saida em{font-style:normal;font:500 .72rem var(--font-mono);color:var(--gray)}
 .saida.larga{grid-column:1 / -1;gap:4px}
 .saida-titulo{font-size:.78rem;color:var(--gray);font-family:var(--font-mono)}
@@ -134,7 +134,7 @@ a.saida:hover{border-color:var(--cyan)}
 .barra-lista a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none;color:var(--gray)}
 .ponto{width:10px;height:10px;border-radius:50%;background:var(--ink-950);border:2px solid var(--gray);transition:transform .2s,background .2s,border-color .2s}
 .barra-lista a[aria-current] .ponto{background:var(--cyan);border-color:var(--cyan);transform:scale(1.3)}
-.barra-lista a:hover .ponto{border-color:var(--paper)}
+@media (hover:hover) and (pointer:fine){.barra-lista a:hover .ponto{border-color:var(--paper)}}
 .rotulo-barra{display:none;font:500 .7rem var(--font-mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .barra-lista a[aria-current] .rotulo-barra{color:var(--paper)}
 .barra-trilho{position:absolute;left:calc(16px + (100% - 32px) / 18);right:calc(16px + (100% - 32px) / 18);bottom:calc(4px + 24px);height:1px;background:var(--graphite)}
@@ -194,3 +194,16 @@ a.saida:hover{border-color:var(--cyan)}
 .rotulo3d.celula{font-size:.86rem;font-weight:600;color:var(--paper)}
 .rotulo3d{user-select:none;-webkit-user-select:none;pointer-events:none}
 .rotulo3d.mini{font-size:.62rem;letter-spacing:-.02em}
+
+/* Auditoria 29/11/2026 */
+/* R1 e R6: resposta ao toque */
+.btn,.pagina,a.saida,.nota button{touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:transform .12s ease-out,border-color .2s}
+.btn:active:not(:disabled),.pagina:active,a.saida:active,.nota button:active:not(:disabled){transform:scale(.97)}
+/* R8: rótulos da cena com 12 px ou mais; botões − e + com 44 px */
+.rotulo3d,.rotulo3d.mini{font-size:.75rem}
+.rotulo3d.mini{letter-spacing:-.04em}
+.nota{grid-template-columns:1fr 1fr}
+.nota span{grid-column:1/-1;order:-1;padding-top:6px}
+.nota button{min-height:44px;min-width:44px}
+/* no passo "na cadeira" a tabela precisa do espaço: os botões de nota ficam só no passo anterior */
+.estacao[data-i="4"][data-fase="fim"] .notas{display:none}

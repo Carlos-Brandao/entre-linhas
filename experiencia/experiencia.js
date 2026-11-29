@@ -55,7 +55,7 @@ const PASSOS = {
     { eyebrow: 'Unidade I · a ideia · 2 de 3', titulo: 'Quem tem o gosto parecido com o seu?',
       corpo: () => `Compare as cores das linhas. A sua e a de ${PESSOAS[notas.parecida]} são as mais parecidas: notas altas e baixas nos mesmos filmes.`, zoom: 1 },
     { eyebrow: 'Unidade I · a ideia · 3 de 3', titulo: 'O padrão das notas preenche os buracos.',
-      corpo: () => `A conta completa cada “?” seguindo quem tem gosto parecido. Para você, a melhor aposta é ${FILMES[notas.sugestao]}. Mude suas notas e veja a sugestão mudar.`, zoom: 1 },
+      corpo: 'A conta completa cada “?” seguindo quem tem gosto parecido. Mude suas notas e veja a sugestão mudar.', zoom: 1 },
     { eyebrow: 'Unidade I · na cadeira', titulo: 'Isso é matriz e mínimos quadrados.',
       corpo: 'A tabela é uma matriz. Completar os buracos com o menor erro é o método dos mínimos quadrados (ementa 01.01 e 01.08).', zoom: 1 },
   ],
@@ -106,6 +106,7 @@ function prepararPassos() {
     if (i >= 4) sec.classList.add('unidade'); // controles só no último passo
     // o passo 0 guarda o texto original da página
     Object.assign(PASSOS[i][0], { eyebrow: eyebrow.textContent, titulo: titulo.textContent, corpo: corpo.textContent });
+    texto.setAttribute('aria-live', 'polite'); // o texto troca a cada passo: leitores de tela são avisados
     partesPasso[i] = { sec, eyebrow, titulo, corpo, dica };
     aplicarPasso(i);
   });
@@ -141,7 +142,7 @@ function mudarPasso(i, passo) {
 // ---------- Estação 4: a matriz de notas (ideia base das recomendações da Netflix) ----------
 // 0 = a pessoa ainda não viu o filme. Dados fictícios.
 const PESSOAS = ['Você', 'Ana', 'Bia', 'Caio'];
-const FILMES = ['Heróis', 'Corrida', 'Humor', 'Amor', 'Terror'];
+const FILMES = ['Herói', 'Carro', 'Humor', 'Amor', 'Medo']; // nomes curtos: cabem sobre a coluna com rótulo de 12 px
 const NOTAS_INICIAIS = [[5, 0, 2, 0, 1], [5, 5, 1, 2, 0], [1, 2, 5, 5, 0], [4, 0, 2, 1, 5]];
 const notas = { R: NOTAS_INICIAIS.map(l => l.slice()), previsto: [], exibido: [], parecida: 1, sugestao: 1 };
 
